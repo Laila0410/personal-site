@@ -6,7 +6,8 @@ Date of this file: 1 December 2026
 Public HTTPS URL: not live yet.
 Upload the folder public/ (or submission/infinityfree-upload.zip) to a free InfinityFree subdomain, turn on free SSL in the client area, and replace this line with the https address.
 
-Final commit: see the line written after git rev-parse.
+Final commit: 5bdeb74
+That commit holds the report, the AI evidence, the slides, and this demo file’s first version. Later commits only fill in this identifier.
 Login: none. No test credentials.
 Launch date: not launched.
 
