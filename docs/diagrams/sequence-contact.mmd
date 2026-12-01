@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor Visitor
+  participant Page as Contact page
+  participant Rules as Field checks
+  participant Mail as Mail app
+  Visitor->>Page: Open contact.html in the current language
+  Visitor->>Page: Submit name, email, and message
+  Page->>Rules: Compare with the shared limits
+  alt A field is invalid
+    Rules-->>Visitor: Show that field's error and focus it
+  else All fields are valid
+    Page->>Mail: Open mailto without leaving a stored copy
+    Note over Page: The server does not keep the message
+  end

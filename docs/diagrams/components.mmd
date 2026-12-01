@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph source [Source, not uploaded as the only copy]
+    Content[site_content.py]
+    Rules[contact_rules.py]
+    Builder[build_site.py]
+    CSS[assets/site.css]
+    JS[assets/contact.js]
+  end
+  subgraph site [public static site]
+    Door[index.html language door]
+    Pages[kk ru en pages]
+    Styles[css/site.css]
+    Script[js/contact.js]
+    Missing[404.html]
+  end
+  Content --> Builder
+  Rules --> Builder
+  Builder --> Door
+  Builder --> Pages
+  Builder --> Missing
+  CSS --> Styles
+  JS --> Script
+  Pages --> Styles
+  Pages --> Script
