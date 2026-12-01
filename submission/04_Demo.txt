@@ -1,0 +1,19 @@
+Name: Taubay Laila Assylkhakyzy
+Student ID: 24B032051
+Course: Software Engineering, TSIS 01
+Date of this file: 1 December 2026
+
+Public HTTPS URL: not live yet.
+Upload the folder public/ (or submission/infinityfree-upload.zip) to a free InfinityFree subdomain, turn on free SSL in the client area, and replace this line with the https address.
+
+Final commit: see the line written after git rev-parse.
+Login: none. No test credentials.
+Launch date: not launched.
+
+Known limitations:
+- The hosting account has to be created by Laila. No host and no domain were purchased.
+- A second person has not clicked through the site yet. The sheet is docs/manual-test.md.
+- Kazakh, Russian, and English were drafted with an assistant from Laila’s facts and still need her own read.
+- AlfaCenter and Umay are both dated 10.06.2026–10.07.2026 because those are the dates she supplied.
+- Python Games has no public repository, so the page has no link for it.
+- InfinityFree may add its own hosting notice. That notice is theirs.

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TSIS 01 report</title>
+<style>
+@page { margin: 16mm 14mm; }
+body { font-family: "Arial Unicode MS", "Arial Unicode", Arial, sans-serif; color: #1c1915; line-height: 1.45; font-size: 11pt; }
+h1 { font-size: 20pt; margin: 1.2em 0 0.3em; page-break-after: avoid; }
+h2 { font-size: 14pt; margin: 1em 0 0.3em; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 0.8em 0 0.2em; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1em; page-break-inside: avoid; }
+th, td { border: 1px solid #cfc6b6; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #17241e; color: #f6f1e7; }
+code, pre { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; }
+pre { white-space: pre-wrap; background: #f6f1e7; padding: 8px; }
+blockquote { margin-left: 0; border-left: 3px solid #1b4332; padding-left: 10px; }
+.cover { page-break-after: always; min-height: 70vh; }
+.cover h1 { font-size: 28pt; }
+.muted { color: #5e584e; }
+</style>
+</head>
+<body>
+<section class="cover">
+<p class="muted">Software Engineering · Teacher-Supervised Individual Study 01</p>
+<h1>Vibe-coded personal website</h1>
+<p>Taubay Laila Assylkhakyzy<br>24B032051<br>Kazakh-British Technical University<br>1 December 2026</p>
+<p>Files in this package: this report, the repository, the AI evidence, 04_Demo.txt, and 05_presentation.pptx.</p>
+</section>
+<h1>T1. Requirements baseline and Agile plan</h1>
+<h2>Audience, goals, scope</h2>
+<p>The visitor is a lecturer, a classmate, or an employer who wants a short, truthful picture of Laila Taubay. The goal is to show her study, projects, and plans without a login.</p>
+<p>In scope: five pages (home, education, projects, activities, contact) in Kazakh, Russian, and English; desktop and mobile layout; a contact path that does not store messages.</p>
+<p>Out of scope: authentication, a blog, extra languages, a paid domain, grades, a phone number, a home address, the student ID, and photographs of other people.</p>
+<p>Constraints: original work, InfinityFree free subdomain, no purchased host, static files, UTF-8.</p>
+<p>Risks: publishing the GPA from the CV; a broken or invented project link; Kazakh copy that was drafted with an assistant and not re-read; both internships carrying the same dates.</p>
+<h2>Functional requirements</h2>
+<table><tr><th>ID</th><th>Requirement</th></tr><tr><td>FR-01</td><td>The home page shows the name and a short introduction.</td></tr><tr><td>FR-02</td><td>Every main page links to Home, Education, Projects, Activities, and Contact.</td></tr><tr><td>FR-03</td><td>Education states KBTU, the major, the years, and the schools before university.</td></tr><tr><td>FR-04</td><td>Education lists completed subjects with a one-line topic, not a grade.</td></tr><tr><td>FR-05</td><td>Projects describes MathWay, Chess AI Trainer, and Python Games, and links a project only when a public URL exists.</td></tr><tr><td>FR-06</td><td>Activities shows internships, achievements, extracurricular activities, interests, and future plans.</td></tr><tr><td>FR-07</td><td>Every main page can switch among Kazakh, Russian, and English without leaving that page.</td></tr><tr><td>FR-08</td><td>Contact shows a university email and a privacy statement.</td></tr><tr><td>FR-09</td><td>The contact form checks required fields and does not store the message.</td></tr><tr><td>FR-10</td><td>Public pages do not show a GPA, a phone number, a home address, or the student ID.</td></tr></table>
+<h2>Non-functional requirements</h2>
+<table><tr><th>ID</th><th>Quality</th><th>Requirement</th></tr><tr><td>NFR-01</td><td>Responsiveness</td><td>Layout reflows at a width of 700px.</td></tr><tr><td>NFR-02</td><td>Usability</td><td>Navigation and language stay visible, and focus is visible.</td></tr><tr><td>NFR-03</td><td>Accessibility</td><td>Correct <code>lang</code>, one <code>h1</code>, labels, skip link, and text alternatives where images exist.</td></tr><tr><td>NFR-04</td><td>Privacy</td><td>Omitted personal data stays omitted. The privacy note says what is public.</td></tr><tr><td>NFR-05</td><td>Security</td><td>No secrets in the repo, external links use <code>noopener</code>, the form has no backend.</td></tr><tr><td>NFR-06</td><td>Performance</td><td>Static pages, no CSS framework, no remote font.</td></tr><tr><td>NFR-07</td><td>Maintainability</td><td>Copy is separate from the template. README and AGENTS.md state the commands.</td></tr><tr><td>NFR-08</td><td>Internationalisation</td><td>UTF-8, and Kazakh and Cyrillic characters survive the build.</td></tr></table>
+<h2>User stories</h2>
+<p>US-01. As a visitor, I want a short introduction, so that I know whose site this is.</p>
+<p>Given I open the English home page, when it loads, then I see “Laila Taubay” and a paragraph that mentions KBTU and Information Systems. AC-01.</p>
+<p>US-02. As a visitor, I want to change language without losing my place.</p>
+<p>Given I am on a main page, when I choose another language, then the same page opens in that language. AC-02.</p>
+<p>US-03. As a lecturer, I want the school and the university on one page.</p>
+<p>Given I open Education, when I read it, then I see KBTU, Information Systems, Gymnasium No. 25, and School No. 28. AC-03.</p>
+<p>US-04. As a visitor, I want subject descriptions that are not grades.</p>
+<p>Given I open Education, when I read the subject list, then each of the six subjects has a topic sentence and no GPA. AC-04.</p>
+<p>US-05. As a visitor, I want project links only where a public site exists.</p>
+<p>Given I open Projects, when I look at Python Games, then there is no link, while MathWay and Chess AI Trainer link to their public sites. AC-05.</p>
+<p>US-06. As a visitor, I want an honest plan.</p>
+<p>Given I open Activities, when I read the plan, then I see a master’s degree that is not chosen yet, the two fields ML Engineering and AI Engineering, and EdTech as the work interest. AC-06.</p>
+<p>US-07. As a visitor, I want to write without creating an account.</p>
+<p>Given I submit an empty contact form, when validation runs, then I see an error and nothing is stored. Given the fields are valid, when I submit, then my mail app opens. AC-07.</p>
+<p>US-08. As a visitor on a phone, I want the same pages.</p>
+<p>Given the viewport is under 700px, when I open a page, then the columns stack and the header wraps. AC-08.</p>
+<h2>Backlog and iterations</h2>
+<p>Must: FR-01 through FR-10 and NFR-01 through NFR-08.</p>
+<p>Should: a short motion treatment that turns off when reduced motion is requested; short courses on the education page.</p>
+<p>Will not: login, extra languages, a custom domain, a CMS.</p>
+<p>Iteration 1, 1 December 2026. Source: the CV note. Result: audience, scope, and exclusions. Change: the GPA was removed from the public scope. Gap: no school, no subjects, no plan, no internship dates.</p>
+<p>Iteration 2, 1 December 2026. Source: the answers in this study. Result: schools, six subjects, dates, and the master’s / EdTech plan were added. The page set was locked at five pages and three languages.</p>
+<p>Teacher checkpoints are not marked as approved here. The checkpoint log is the place to write the lecturer’s comment after each meeting. No comment has been invented.</p>
+<h1>T2. Content, privacy, and ethics</h1>
+<h2>Content inventory</h2>
+<table><tr><th>Item</th><th>Languages</th><th>Source</th><th>Owner</th></tr><tr><td>Biography, study, plans</td><td>kk, ru, en</td><td>Laila’s notes, December 2026</td><td>Laila Taubay</td></tr><tr><td>School names</td><td>kk, ru, en</td><td>Laila’s notes, checked against the schools’ public names</td><td>The schools; the fact of attendance is Laila’s</td></tr><tr><td>Project descriptions</td><td>kk, ru, en</td><td>Laila’s CV and the public GitHub descriptions of MathWay and chessAItrainer</td><td>Laila Taubay</td></tr><tr><td>Monogram icon</td><td>SVG</td><td>Drawn for this site</td><td>Laila Taubay</td></tr><tr><td>Photographs</td><td>none</td><td>No photo is published</td><td>—</td></tr></table>
+<h2>Classification</h2>
+<p>Public: name, KBTU and school study, group 24BD, projects, internship dates, the silver Elbasy medal, the ICPC first-degree diploma, university football, the YouTube channel, and the professional links.</p>
+<p>Private, omitted: GPA, student ID, phone number, home address, document scans, and other people’s photographs.</p>
+<h2>Risk note</h2>
+<p>Oversharing. The CV included a GPA. It is not on the site. The contact page offers the university mailbox instead of a phone number.</p>
+<p>Copyright. Sample sites in the brief were studied for structure only. No layout, text, or photo was copied. No icon library is used. System fonts need no extra licence.</p>
+<p>False claims. Internship dates are the dates that were given, including the same month for both. The games page has no invented URL. MathWay is described from the public repository, whose main language is TypeScript.</p>
+<p>Generated text. An assistant drafted the Kazakh, Russian, and English sentences from Laila’s facts. She still has to read all three before submission. A misleading translation is an incomplete requirement.</p>
+<p>Account security. There is no account. The form does not store mail. Hosting and email passwords are not in the repository and must not be put in the zip.</p>
+<h1>T3. Design</h1>
+<h2>Sitemap</h2>
+<p><code>index.html</code> asks for a language, then each language has <code>index.html</code>, <code>education.html</code>, <code>projects.html</code>, <code>activities.html</code>, and <code>contact.html</code>. <code>404.html</code> returns the visitor to one of the three home pages. The footer on every main page links to the privacy heading on the contact page.</p>
+<h2>Wireframes</h2>
+<p>Low-fidelity desktop and mobile wireframes of the home page are in <code>docs/wireframes/home-desktop.svg</code> and <code>docs/wireframes/home-mobile.svg</code>. Inner pages keep the same header and stack their sections in one column.</p>
+<h2>Diagrams</h2>
+<p>Editable Mermaid sources:</p>
+<ul><li><code>docs/diagrams/sequence-contact.mmd</code> — contact sequence</li><li><code>docs/diagrams/components.mmd</code> — component diagram</li></ul>
+<h2>Architecture</h2>
+<p><code>site_content.py</code> holds the three languages. <code>contact_rules.py</code> holds the validation limits. <code>build_site.py</code> writes static HTML into <code>public/</code>. The uploaded site is that folder. InfinityFree does not need PHP or a database.</p>
+<p>The language switch is a relative link to the same filename in another language folder. It does not depend on JavaScript, and it does not reset the visitor to the home page.</p>
+<h2>Decisions</h2>
+<p>1. Separate HTML files instead of a JavaScript dictionary. The page works without a script, the <code>lang</code> attribute is real, and InfinityFree only has to serve files. The cost is more files, so a generator keeps the three languages in step.</p>
+<p>2. The form opens a mail program instead of posting to a script. Nothing personal is stored on the host. The cost is that a valid send needs a mail app. The email address is also a normal link, and a <code>noscript</code> note points to it.</p>
+<p>3. System fonts instead of a downloaded font. The page does not call Google Fonts, so a font request cannot fail and does not add a third party. The cost is that the exact letterforms depend on the visitor’s computer.</p>
+<p>No CSS framework and no icon pack are reused. There is nothing to license beyond the original files.</p>
+<h2>Diagram source: sequence-contact.mmd</h2><pre>sequenceDiagram
+  actor Visitor
+  participant Page as Contact page
+  participant Rules as Field checks
+  participant Mail as Mail app
+  Visitor-&gt;&gt;Page: Open contact.html in the current language
+  Visitor-&gt;&gt;Page: Submit name, email, and message
+  Page-&gt;&gt;Rules: Compare with the shared limits
+  alt A field is invalid
+    Rules--&gt;&gt;Visitor: Show that field&#x27;s error and focus it
+  else All fields are valid
+    Page-&gt;&gt;Mail: Open mailto without leaving a stored copy
+    Note over Page: The server does not keep the message
+  end
+</pre>
+<h2>Diagram source: components.mmd</h2><pre>flowchart TB
+  subgraph source [Source, not uploaded as the only copy]
+    Content[site_content.py]
+    Rules[contact_rules.py]
+    Builder[build_site.py]
+    CSS[assets/site.css]
+    JS[assets/contact.js]
+  end
+  subgraph site [public static site]
+    Door[index.html language door]
+    Pages[kk ru en pages]
+    Styles[css/site.css]
+    Script[js/contact.js]
+    Missing[404.html]
+  end
+  Content --&gt; Builder
+  Rules --&gt; Builder
+  Builder --&gt; Door
+  Builder --&gt; Pages
+  Builder --&gt; Missing
+  CSS --&gt; Styles
+  JS --&gt; Script
+  Pages --&gt; Styles
+  Pages --&gt; Script
+</pre>
+<h1>T6. Traceability</h1>
+<p>Run on 1 December 2026: <code>python3 -m unittest tests.test_site -v</code> — 17 tests, all passed. Log: <code>results/unittest.txt</code>.</p>
+<table><tr><th>Criterion</th><th>Check</th><th>Result</th></tr><tr><td>AC-01 home introduction</td><td>test_home_intro_and_plans, test_translations_are_not_copies</td><td>Pass</td></tr><tr><td>AC-02 language stays on the page</td><td>test_language_switch_keeps_the_same_page</td><td>Pass</td></tr><tr><td>AC-03 university and schools</td><td>test_education_facts_in_each_language</td><td>Pass</td></tr><tr><td>AC-04 six subjects, no GPA</td><td>test_education_facts_in_each_language, test_privacy_omits_grades_phone_and_student_id</td><td>Pass</td></tr><tr><td>AC-05 project links</td><td>test_projects_do_not_invent_a_games_link</td><td>Pass</td></tr><tr><td>AC-06 plans</td><td>test_home_intro_and_plans</td><td>Pass</td></tr><tr><td>AC-07 form validation</td><td>test_contact_form_and_validation_rules</td><td>Pass</td></tr><tr><td>AC-08 small screen</td><td>test_responsive_and_reduced_motion_css; browser at a narrow width</td><td>Pass</td></tr><tr><td>FR-02 navigation</td><td>test_navigation_links_resolve</td><td>Pass</td></tr><tr><td>FR-08 contact and privacy</td><td>test_contact_form_and_validation_rules, test_privacy_omits_grades_phone_and_student_id</td><td>Pass</td></tr><tr><td>FR-10 omitted data</td><td>test_privacy_omits_grades_phone_and_student_id</td><td>Pass</td></tr><tr><td>NFR-02 focus</td><td>test_responsive_and_reduced_motion_css (<code>:focus-visible</code>)</td><td>Pass</td></tr><tr><td>NFR-03 landmarks</td><td>test_accessibility_landmarks, test_language_charset_and_title</td><td>Pass</td></tr><tr><td>NFR-05 external links</td><td>test_external_links_are_marked</td><td>Pass</td></tr><tr><td>NFR-06 script only where needed</td><td>test_other_pages_do_not_load_the_form_script</td><td>Pass</td></tr><tr><td>NFR-08 UTF-8 and Kazakh</td><td>test_kazakh_and_cyrillic_characters, test_language_charset_and_title</td><td>Pass</td></tr><tr><td>Error page</td><td>test_error_page_offers_three_languages</td><td>Pass</td></tr><tr><td>Internship dates</td><td>test_home_intro_and_plans</td><td>Pass</td></tr></table>
+<h2>Browser checks, 1 December 2026</h2>
+<table><tr><th>ID</th><th>Check</th><th>Result</th></tr><tr><td>M-01</td><td>Language door to the English home page</td><td>Pass. Title “Laila Taubay”, introduction visible.</td></tr><tr><td>M-02</td><td>English home to Russian home</td><td>Pass. URL changed from <code>/en/index.html</code> to <code>/ru/index.html</code>.</td></tr><tr><td>M-03</td><td>Russian contact page</td><td>Pass. Name, email, and message have labels.</td></tr><tr><td>M-04</td><td>Narrow width</td><td>Pass. Header links wrap under the name.</td></tr><tr><td>M-05</td><td>Another person</td><td>Not done. See <code>docs/manual-test.md</code>.</td></tr></table>
+<p>Contrast of the palette, computed from the CSS colors: body text 15.26:1, muted text 6.14:1, green links 9.65:1, header text 14.27:1, header secondary text 10.50:1. All are above the WCAG AA text threshold of 4.5:1.</p>
+<h2>Security and dependability</h2>
+<p>The pages are static. HTTPS is a hosting setting, not a claim about a URL that is not live yet. The form does not post. External links use <code>noopener</code>. No password, token, or student ID is in the source. The release is the <code>public</code> folder, which can be rebuilt from the generator, so the source is the backup.</p>
+<h1>T7. Agentic review</h1>
+<p>Tool: Cursor agent, model Grok 4.7, 1 December 2026. The review read <code>build_site.py</code>, <code>site_content.py</code>, <code>contact_rules.py</code>, <code>assets/site.css</code>, <code>assets/contact.js</code>, and <code>tests/test_site.py</code>. It was asked not to edit files. The findings were then checked against the code.</p>
+<h2>Accepted</h2>
+<p>1. Form errors were one combined paragraph. Each field now has its own error, <code>aria-invalid</code>, and <code>aria-describedby</code>. Focus moves to the first invalid field. Checked in the generated contact page and by the unit test.</p>
+<p>2. “Site” and “Source” did not say which project they opened. The label is now “Site: MathWay” and the same pattern for Chess AI Trainer, in all three languages. The Codeforces link text is “Codeforces”.</p>
+<p>3. <code>font-weight: 650</code> is not a real weight. It is now <code>600</code> on labels, terms, and form messages.</p>
+<p>4. The privacy sentence said the links were below that section. They are above it. The three languages now say “above”.</p>
+<p>5. The email pattern lived twice. The page now carries <code>data-email-pattern</code> from <code>contact_rules.EMAIL_PATTERN</code>, and the script reads that attribute. The test compares them.</p>
+<p>6. The 404 page had no skip link and no content security policy. Both now match the other pages.</p>
+<h2>Corrected</h2>
+<p>The review said to set <code>method=&quot;post&quot;</code> on the form. That part is rejected as written and replaced. There is no server action. A POST would either hit the current page or, on a host that logs bodies, store the message this design is built to avoid. The form still uses <code>preventDefault</code>. A valid submission clicks a temporary <code>mailto</code> link instead of assigning <code>window.location</code>, so the message is not kept as the page address. A <code>noscript</code> note points at the mailbox.</p>
+<h2>Rejected</h2>
+<p>The review suggested deleting achievement sentences it could not re-source inside the repository, including the Elbasy medal and the ICPC diploma. Those sentences stay. They come from Laila’s CV and from her own notes for this assignment: silver Elbasy medal, ICPC first-degree diploma, frontend and backend work at AlfaCenter, and functional testing at Umay. Removing them would hide required content. The dates and employer names were kept exactly as given.</p>
+<h1>T8. Reflection</h1><p class="muted">591 words.</p>
+<p>The work started from the lesson PDF, not from a page. The first question was what the eight tasks required. The only biography on hand was a CV note. It listed KBTU, two internships, three projects, links, and a GPA. It did not name a school, the subjects, or a plan. Publishing that note as a website would have missed the brief and would have exposed a grade. The first iteration was therefore a content baseline: audience, scope, and a list of what was still missing. The GPA was marked omitted before any HTML existed.</p>
+<p>The second iteration happened after the missing facts were supplied. The public education block became KBTU, SITE, Information Systems, third year, group 24BD, 2024–2028, plus School-Gymnasium No. 25 named after T. Ryskulov in Shymkent for 2018–2024 and School No. 28 named after Fariza Ongarsynova for 2014–2018. Six subjects are described by topic. The plan is a master’s degree, still open between ML Engineering and AI Engineering, and EdTech if the next step is a job. Both internships carry the dates that were given, 10 June 2026 to 10 July 2026.</p>
+<p>The design moved away from a single page that swaps a dictionary in JavaScript. The generator writes one HTML file per language and page. The language control is a link to that same page in another folder, so the visitor is not sent back to the home page, and the text remains if a script does not run. The contact form checks the fields and opens the mail program. It does not post to the host. That costs the convenience of a stored inbox and removes a place where messages, passwords, or documents could sit on free hosting.</p>
+<p>The build was checked with 17 automated tests and in a browser. The tests cover the three languages, navigation, school and subject facts, internship dates, project links, the rule that Python games have no invented URL, the absence of the GPA and the student ID, form rules, external-link marks, landmarks, the mobile breakpoint, and Kazakh letters. In the browser the language door opened the English home page, the switch to Russian stayed on the home page, and the Russian contact form showed labeled fields. A narrow window wrapped the header onto extra lines instead of pushing it off the screen.</p>
+<p>An agent review then read the generator, the copy, the script, and the tests. The accepted changes tie each form error to its field, name the project on each Site and Source link, replace an invalid font weight, say that the professional links are above the privacy note, share one email pattern, and give the 404 page a skip link and the same content security policy. The advice to set the form method to POST was corrected. There is no server to receive a POST, and a POST body is what this design refuses to store. The advice to delete the Elbasy medal and the ICPC diploma was rejected. Both are in the CV and in the notes supplied for this assignment.</p>
+<p>The public launch is still open, and this reflection does not pretend otherwise. The public folder is the release. It still has to be uploaded to an InfinityFree subdomain, with the free SSL option turned on in the panel. A classmate still has to click through the three languages and write down what failed. The Kazakh pages need a personal read, because the author of the page is responsible for that text. The next improvement is the live HTTPS address, then whatever that second test finds.</p>
+<h2>Wireframes</h2><h3>Desktop home</h3><svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460">
+  <rect width="720" height="460" fill="#f3efe6"/>
+  <rect x="24" y="20" width="672" height="52" fill="#17241e"/>
+  <text x="40" y="52" fill="#f6f1e7" font-family="Georgia, serif" font-size="16">Laila Taubay</text>
+  <text x="210" y="52" fill="#d9d0c0" font-family="sans-serif" font-size="13">Home  Education  Projects  Activities  Contact</text>
+  <text x="560" y="52" fill="#f6f1e7" font-family="sans-serif" font-size="13">KK  RU  EN</text>
+  <text x="40" y="110" fill="#7a3328" font-family="sans-serif" font-size="12">INFORMATION SYSTEMS · KBTU</text>
+  <text x="40" y="156" fill="#1c1915" font-family="Georgia, serif" font-size="40">Laila Taubay</text>
+  <rect x="40" y="176" width="520" height="56" fill="none" stroke="#1c1915"/>
+  <rect x="40" y="252" width="200" height="78" fill="#fbf8f3" stroke="#1b4332" stroke-width="2"/>
+  <rect x="256" y="252" width="200" height="78" fill="#fbf8f3" stroke="#1b4332" stroke-width="2"/>
+  <rect x="472" y="252" width="200" height="78" fill="#fbf8f3" stroke="#1b4332" stroke-width="2"/>
+  <text x="40" y="368" fill="#1c1915" font-family="Georgia, serif" font-size="22">Selected work</text>
+  <rect x="40" y="382" width="632" height="48" fill="#fbf8f3" stroke="#ddd4c6"/>
+</svg>
+
+<h3>Mobile home</h3><svg xmlns="http://www.w3.org/2000/svg" width="320" height="640" viewBox="0 0 320 640">
+  <rect width="320" height="640" fill="#f3efe6"/>
+  <rect x="0" y="0" width="320" height="132" fill="#17241e"/>
+  <text x="16" y="36" fill="#f6f1e7" font-family="Georgia, serif" font-size="18">Laila Taubay</text>
+  <text x="16" y="70" fill="#d9d0c0" font-family="sans-serif" font-size="13">Home Education Projects</text>
+  <text x="16" y="96" fill="#d9d0c0" font-family="sans-serif" font-size="13">Activities Contact</text>
+  <text x="16" y="120" fill="#f6f1e7" font-family="sans-serif" font-size="13">KK   RU   EN</text>
+  <text x="16" y="168" fill="#7a3328" font-family="sans-serif" font-size="11">INFORMATION SYSTEMS</text>
+  <text x="16" y="206" fill="#1c1915" font-family="Georgia, serif" font-size="32">Laila Taubay</text>
+  <rect x="16" y="220" width="288" height="72" fill="none" stroke="#1c1915"/>
+  <rect x="16" y="308" width="288" height="64" fill="#fbf8f3" stroke="#1b4332" stroke-width="2"/>
+  <rect x="16" y="384" width="288" height="64" fill="#fbf8f3" stroke="#1b4332" stroke-width="2"/>
+  <rect x="16" y="460" width="288" height="64" fill="#fbf8f3" stroke="#1b4332" stroke-width="2"/>
+  <text x="16" y="556" fill="#1c1915" font-family="Georgia, serif" font-size="18">Selected work</text>
+  <rect x="16" y="568" width="288" height="48" fill="#fbf8f3" stroke="#ddd4c6"/>
+</svg>
+
+<h2>Launch</h2><p>The release folder is <code>public/</code>. It is not on InfinityFree yet. 04_Demo.txt records that limit. Free SSL is turned on in the InfinityFree panel after upload. No host and no domain were purchased.</p>
+</body>
+</html>

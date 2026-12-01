@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI evidence</title>
+<style>
+@page { margin: 16mm 14mm; }
+body { font-family: "Arial Unicode MS", "Arial Unicode", Arial, sans-serif; color: #1c1915; line-height: 1.45; font-size: 11pt; }
+h1 { font-size: 20pt; margin: 1.2em 0 0.3em; page-break-after: avoid; }
+h2 { font-size: 14pt; margin: 1em 0 0.3em; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 0.8em 0 0.2em; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1em; page-break-inside: avoid; }
+th, td { border: 1px solid #cfc6b6; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #17241e; color: #f6f1e7; }
+code, pre { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; }
+pre { white-space: pre-wrap; background: #f6f1e7; padding: 8px; }
+blockquote { margin-left: 0; border-left: 3px solid #1b4332; padding-left: 10px; }
+.cover { page-break-after: always; min-height: 70vh; }
+.cover h1 { font-size: 28pt; }
+.muted { color: #5e584e; }
+</style>
+</head>
+<body>
+<section class='cover'><h1>AI evidence</h1><p>Taubay Laila · 24B032051 · 1 December 2026</p></section><h1>AI evidence</h1>
+<p>Tool: Cursor, model Grok 4.7. Dates: 1 December 2026. Each block is a real exchange from this assignment. Evaluation sits under the exchange.</p>
+<h2>1. Planning</h2>
+<p>Prompt, from Laila, with the lesson PDF attached:</p>
+<blockquote><p>/Users/laila/Downloads/Lesson 14 - Software Engineering - TSIS 01.pdf помоги, что нужно делать?</p></blockquote>
+<p>Response, in summary form that matches the reply she received: the task is an individual personal website plus an engineering record, due 6 December 2026, 23:59, with no resubmission. The site needs Kazakh, Russian, and English, desktop and mobile, InfinityFree HTTPS, and no purchased host. Required sections are the introduction, KBTU and the previous school, subjects, hobbies and achievements, projects, plans, contact, and a privacy note. Grades, phone, home address, and documents stay off the site. The eight assessed tasks are requirements, ethics, design, vibe-coded implementation, three languages, testing, the AI record, and launch. The submission files are 01_Report.pdf, the repository, 03_AI_Evidence.pdf, 04_Demo.txt, and 05_presentation.pptx.</p>
+<p>Evaluation: the reply was used as the checklist. It did not invent biography. It correctly kept hosting and the second-person test as later steps.</p>
+<h2>2. Content baseline</h2>
+<p>Prompt:</p>
+<blockquote><p>@/Users/laila/Downloads/TaubayLaila_TSIS.docx не знаю что еще добавить</p></blockquote>
+<p>Response: the CV already covered the introduction, experience, projects, skills, and links. Still required: the school before university, completed subjects, and future plans, plus a short home paragraph. The GPA 3.03 must not go on the public site. The typo “studetn” was flagged.</p>
+<p>Evaluation: this stopped a grade from being published. The three gaps were real and were filled by the next messages.</p>
+<h2>3. Requirements update</h2>
+<p>Prompt, facts supplied by Laila: Almaty, Information Systems, third year, KBTU, SITE, 2024–2028, group 24BD. Subjects: Databases, Algorithms and Data Structures, Statistics, Web Development, Discrete Structures, Calculus II. Master’s interest not chosen, between ML Engineering and AI Engineering. If working, EdTech. AlfaCenter and Umay both 10.06.2026–10.07.2026. Elbasy medal described as the El Úmiti distinction. ICPC described as the international collegiate contest. Her CV already said the medal is silver and the ICPC diploma is first degree.</p>
+<p>Response: home, education, plans, internship, and achievement paragraphs in Russian, with English and Kazakh drafts marked for her to read. The same dates were kept for both internships instead of being rewritten.</p>
+<p>Evaluation: the text was adopted as the site copy. The shared internship month was not “corrected” into two different months.</p>
+<h2>4. Scope check, then the school facts</h2>
+<p>Prompt:</p>
+<blockquote><p>школа это типа не студенчиский а школьный?</p></blockquote>
+<p>Response: yes. The brief wants the school before KBTU. SITE is the faculty and was already in the university line.</p>
+<p>Next prompt:</p>
+<blockquote><p>Школа-гимназия №25 - Шымкент 2018-2024. В Шымкенте имя Фаризы Онгарсыновой носит Общеобразовательная средняя школа № 28 2014-2018</p></blockquote>
+<p>Response: the education block, after checking the public name of gymnasium No. 25. The patronymic T. Ryskulov was added because that is the school’s official name, and she was asked to remove it if she did not want it. The street and the map link were left out.</p>
+<p>Evaluation: the official name was a check, not a new school. She did not object. It is on the site.</p>
+<h2>5. Implementation, testing, debugging, refactor</h2>
+<p>Prompt:</p>
+<blockquote><p>теперь сделай все что говорится в тсис, так чтобы я получила фуллку</p></blockquote>
+<p>What was done: a static generator, three languages, five pages, tests, and this report. The first test run failed three times.</p>
+<p>Debug 1. <code>validate(&quot;Li&quot;, &quot;l@kbtu.kz&quot;, &quot;hello!!!!&quot;)</code> expected success. “hello!!!!” is 9 characters and the rule is 10. The rule stayed. The test sample was changed to 10 characters, and the 9-character case is now an expected failure.</p>
+<p>Debug 2. The title test required the Latin name “Laila Taubay” on the Kazakh and Russian home pages. Those titles are “Лайла Таубай”, which is the right <code>title</code> for those languages. The test was changed. The pages were not renamed into English.</p>
+<p>Debug 3. A banned-word scan found “password” inside the sentence “Do not send passwords or documents.” That sentence is a warning, not a leaked secret. The scan now looks for the student ID, a GPA, and a private-key marker. The warning stayed.</p>
+<p>Refactor: home and projects both built the same project card. That markup moved into <code>project_card</code> in <code>build_site.py</code>.</p>
+<p>Evaluation: the three failures were test mistakes or an over-broad scan, checked against the code before anything user-facing was weakened.</p>
+<h2>6. Agentic review</h2>
+<p>Prompt given to a second agent on 1 December 2026: review <code>/Users/laila/Documents/Ass3/tsis01</code> without editing. Read the generator, the copy, the CSS, the contact script, and the tests. Check the biography constraints, the missing games URL, and the ban on grades, phone, address, and student ID. Return concrete findings on requirements, security, accessibility, and maintainability.</p>
+<p>Response: the second agent reported that the languages, facts, and privacy limits hold, then listed eight findings. Form errors were not tied to fields. Site/Source links did not name the project. A mailto URL can sit in history, and the button does nothing without JavaScript. The 404 page lacked a skip link and a content security policy. The email pattern was duplicated. Tests did not lock the internship dates or the empty games link. The privacy copy said the links were below. <code>font-weight: 650</code> is invalid. It also suggested dropping achievement sentences it could not re-source.</p>
+<p>Evaluation and what changed: findings 1, 2, 4, 5, 6, 7, and the font weight were accepted and are in the code. The POST-method part of finding 3 was corrected: there is no server, so the form does not POST; a temporary mailto link is used instead, with a noscript note. Deleting the Elbasy and ICPC lines was rejected because those facts are Laila’s. Detail is in <code>docs/review.md</code>. After the edits, the 17 tests passed again.</p>
+</body>
+</html>
